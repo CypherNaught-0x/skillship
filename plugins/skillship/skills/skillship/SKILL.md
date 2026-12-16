@@ -117,6 +117,30 @@ repo":
 5. **Extras.** `plugin-extras.mcp: true` when a shipped skill drives an MCP
    server of its plugin or links its `CONNECTORS.md`; the lock's dead-link check
    says so if it is missed.
+6. **The rest of a marketplace repository** (a `git` target of shape
+   `marketplace`). skillship writes the plugins, their manifests and READMEs,
+   and the target files of `distros/skillship.yaml`, nothing else. The target
+   is a plugin repository of the recipient's, and what it lacks after the
+   first delivery tends to stay missing:
+   - **Repository files** the source repo's own plugin repositories carry: the
+     checks with their hook and CI job, the settings files those hooks read
+     (`.codespellrc`, `.prettierignore`), the Markdown lint configuration
+     (`.markdownlint.jsonc`, `.markdownlint-cli2.jsonc`). Compare the source
+     repo's root with what `target-files` lists, and add each missing file as
+     a `seeded` entry, from the template a new plugin repository is created
+     from where the source repo has one. The list is shared by every distro,
+     so later marketplace targets get the files too.
+   - **Files only the recipient can write**: the root `README.md`,
+     `CONTRIBUTING.md`, and `AGENTS.md` with a `CLAUDE.md` that imports it.
+     skillship generates none of them for a marketplace, and a copy of the
+     source repo's own would describe the source repo. Propose them in the
+     target repository after the first delivery, as the recipient's files:
+     what the marketplace is for, where a change is requested, which files a
+     delivery owns or seeded (`.skillship.json`) and which are the
+     recipient's, and how to run the checks.
+   - After the first delivery, audit the target as a plugin repository, with
+     `claude-plugin-audit` from the `skill-crafting` plugin when installed,
+     and write the missing documentation with its `claude-plugin-docs`.
 
 Write `distros/<name>/distro.yaml` with a comment naming the purpose and a
 `recipient:` line, then lock it. Always write the line out, also when nobody in
